@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- گرادیان دایره پس‌زمینه -->
+    <radialGradient id="bgGrad" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#2FA56B"/>
+      <stop offset="55%" stop-color="#1B7F4B"/>
+      <stop offset="100%" stop-color="#0B3D24"/>
+    </radialGradient>
+
+    <!-- گرادیان طلایی هلال -->
+    <linearGradient id="moonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#FFF6D5"/>
+      <stop offset="70%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#D4A017"/>
+    </linearGradient>
+
+    <!-- درخشش دور هلال -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- سایه نرم -->
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- دایره پس‌زمینه -->
+  <circle cx="256" cy="256" r="248" fill="url(#bgGrad)" filter="url(#softShadow)"/>
+
+  <!-- حلقه نورانی داخلی -->
+  <circle cx="256" cy="256" r="236" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+  <circle cx="256" cy="256" r="220" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- هلال سه‌بعدی -->
+  <g filter="url(#glow)">
+    <path d="M 300 110
+             A 150 150 0 1 0 300 402
+             A 118 118 0 1 1 300 110 Z"
+          fill="url(#moonGrad)"/>
+    <!-- سایه داخلی هلال برای حس سه‌بعدی -->
+    <path d="M 300 110
+             A 150 150 0 1 0 300 402
+             A 118 118 0 1 1 300 110 Z"
+          fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2"/>
+  </g>
+
+  <!-- ستاره اصلی (درخشان) -->
+  <g filter="url(#glow)">
+    <path d="M 356 142
+             L 366 166
+             L 392 176
+             L 366 186
+             L 356 210
+             L 346 186
+             L 320 176
+             L 346 166 Z"
+          fill="#FFF8DC"/>
+  </g>
+
+  <!-- ستاره‌های کوچک -->
+  <circle cx="392" cy="230" r="5" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="150" cy="180" r="3.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="180" cy="330" r="4" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="340" cy="360" r="3" fill="#FFFFFF" opacity="0.65"/>
+
+  <!-- نقطه درخشان روی هلال -->
+  <circle cx="200" cy="256" r="6" fill="#FFFFFF" opacity="0.85" filter="url(#glow)"/>
+</svg>
