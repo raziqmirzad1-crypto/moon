@@ -1,0 +1,12 @@
+{
+  "name": "Moon Flutter",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Moon App",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postStartCommand": "[ -d /tmp/flutter ] || git clone https://github.com/flutter/flutter.git -b stable --depth 1 /tmp/flutter; [ -f pubspec.yaml ] || /tmp/flutter/bin/flutter create . --platforms=web --project-name moon; /tmp/flutter/bin/flutter pub get; /tmp/flutter/bin/flutter run -d web-server --web-port=3000 --web-hostname=0.0.0.0"
+}
