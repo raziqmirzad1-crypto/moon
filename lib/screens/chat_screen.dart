@@ -14,7 +14,6 @@ class _ChatScreenState extends State<ChatScreen> {
   final List<Map<String, String>> _messages = [];
   bool _isLoading = false;
 
-  // آدرس ورکر هوش مصنوعی
   final String apiUrl = 'https://moon-ai.raziqmirzad1.workers.dev';
 
   Future<void> _sendMessage() async {
@@ -48,8 +47,7 @@ class _ChatScreenState extends State<ChatScreen> {
         setState(() {
           _messages.add({'role': 'assistant', 'text': reply});
         });
-      } else {
-        String detail = '';
+      } else {        String detail = '';
         try {
           final errData = jsonDecode(response.body);
           detail = errData['details'] ?? errData['error'] ?? response.body;
