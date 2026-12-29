@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0c29" />
+  <title>ماه | Moon AI</title>
+  <style>
+    :root {
+      --bg: #0f0c29;
+      --panel: #1a1730;
+      --user: #5b4b8a;
+      --bot: #1c1a3a;
+      --error: #5c1a1a;
+      --input: #2a2745;
+      --border: #2d2a4a;
+      --text: #ffffff;
+      --muted: #aaa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      display: flex;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    #sidebar {
+      width: 260px;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      right: -280px;
+      height: 100%;
+      z-index: 100;
+      transition: right 0.25s ease;
+    }
+    #sidebar.open { right: 0; }
+    .sidebar-header {
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-menu { flex: 1; padding: 12px; }
+    .menu-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: var(--muted);
+      cursor: pointer;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+    .menu-item:active, .menu-item.active {
+      background: var(--input);
+      color: var(--text);
+    }
+    .sidebar-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    #main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    header {
+      background: var(--panel);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #5b4b8a, #7c6bb3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      line-height: 1.6;
+      font-size: 15px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .user { align-self: flex-start; background: var(--user); }
+    .bot { align-self: flex-end; background: var(--bot); }
+    .error { align-self: flex-end; background: var(--error); font-size: 14px; }
+    .loading { align-self: flex-end; color: var(--muted); font-size: 13px; }
+    #input-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    }
+    #message {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 24px;
+      background: var(--input);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+    .action-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: var(--input);
+      color: var(--muted);
+      font-size: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    #send {
+      width: 46px;
+      height: 46px;
+      border: none;
+      border-radius: 50%;
+      background: var(--user);
+      color: #fff;
+      font-size: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    #send:disabled { opacity: 0.5; }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 90;
+      display: none;
+    }
+    #overlay.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <div id="sidebar">
+    <div class="sidebar-header">ماه · Moon</div>
+    <div class="sidebar-menu">
+      <div class="menu-item active" id="menu-new">چت جدید</div>
+      <div class="menu-item" id="menu-history">تاریخچه</div>
+      <div class="menu-item" id="menu-settings">تنظیمات</div>
+      <div class="menu-item" id="menu-about">درباره ماه</div>
+    </div>
+    <div class="sidebar-footer">نسخه آزمایشی رایگان</div>
+  </div>
+  <div id="overlay"></div>
+
+  <div id="main">
+    <header>
+      <div class="logo-area">
+        <div class="logo-icon">🌙</div>
+        <span>ماه · Moon</span>
+      </div>
+      <button class="icon-btn" id="btn-menu">☰</button>
+    </header>
+
+    <div id="chat"></div>
+
+    <div id="input-area">
+      <button class="action-btn" id="btn-attach" title="Attach">📎</button>
+      <button class="action-btn" id="btn-image" title="Image">🖼️</button>
+      <input type="text" id="message" placeholder="پیام خود را بنویسید..." autocomplete="off" />
+      <button id="send">➤</button>
+    </div>
+  </div>
+
+  <script>
+    // تشخیص زبان
+    const isPersian = (navigator.language || "").startsWith("fa") || (navigator.language || "").startsWith("ps");
+    const t = {
+      thinking: isPersian ? "در حال فکر کردن..." : "Thinking...",
+      empty: isPersian ? "لطفاً پیام بنویسید." : "Please type a message.",
+      noReply: isPersian ? "پاسخی دریافت نشد. دوباره تلاش کنید." : "No response received. Please try again.",
+      network: isPersian ? "خطا در ارتباط با سرور. اینترنت را بررسی کنید." : "Connection error. Check your internet.",
+      soon: isPersian ? "این قابلیت به زودی در نسخه کامل فعال می‌شود." : "This feature will be available in the full version soon.",
+      about: isPersian ? "ماه (Moon) یک دستیار هوش مصنوعی است که در حال توسعه می‌باشد." : "Moon is an AI assistant currently under development.",
+      welcome: isPersian ? "سلام! من ماه هستم. چطور می‌تونم کمکتون کنم؟" : "Hello! I'm Moon. How can I help you today?",
+      placeholder: isPersian ? "پیام خود را بنویسید..." : "Type your message..."
+    };
+
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("message");
+    const sendBtn = document.getElementById("send");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const API_URL = "https://moon-ai.raziqmirzad1.workers.dev";
+
+    input.placeholder = t.placeholder;
+
+    function addMessage(text, type) {
+      const div = document.createElement("div");
+      div.className = "msg " + type;
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    // پیام خوش‌آمدگویی
+    addMessage(t.welcome, "bot");
+
+    async function sendMessage() {
+      const text = input.value.trim();
+      if (!text) {
+        addMessage(t.empty, "error");
+        return;
+      }
+
+      addMessage(text, "user");
+      input.value = "";
+      sendBtn.disabled = true;
+
+      const loading = document.createElement("div");
+      loading.className = "loading";
+      loading.textContent = t.thinking;
+      chat.appendChild(loading);
+      chat.scrollTop = chat.scrollHeight;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+
+        loading.remove();
+        const data = await res.json();
+
+        if (data.reply && typeof data.reply === "string") {
+          addMessage(data.reply.trim(), "bot");
+        } else {
+          addMessage(data.error || t.noReply, "error");
+        }
+      } catch (e) {
+        loading.remove();
+        addMessage(t.network, "error");
+      } finally {
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    }
+
+    function openMenu() {
+      sidebar.classList.add("open");
+      overlay.classList.add("show");
+    }
+    function closeMenu() {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+    }
+
+    document.getElementById("btn-menu").onclick = openMenu;
+    overlay.onclick = closeMenu;
+
+    function comingSoon() {
+      closeMenu();
+      addMessage(t.soon, "error");
+    }
+
+    document.getElementById("btn-attach").onclick = comingSoon;
+    document.getElementById("btn-image").onclick = comingSoon;
+    document.getElementById("menu-history").onclick = comingSoon;
